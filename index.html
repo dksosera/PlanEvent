@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlanEvent • Orçamentos Inteligentes para Eventos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="pe-header">
+<div class="pe-container pe-header-inner">
+<div class="pe-logo">
+<span class="pe-logo-mark">P</span>
+<span class="pe-logo-text">PlanEvent</span>
+</div>
+<nav class="pe-nav">
+<a href="#como-funciona">Como funciona</a>
+<a href="#calculadora">Calculadora</a>
+<a href="#pacotes">Pacotes</a>
+<a href="#portfolio">Portfólio</a>
+<a href="#depoimentos">Depoimentos</a>
+</nav>
+<button class="pe-btn pe-btn-outline pe-nav-cta" data-scroll-to="#calculadora">Calcular orçamento</button>
+<button class="pe-nav-toggle" aria-label="Abrir menu">
+<span></span><span></span>
+</button>
+</div>
+</header>
+<main>
+<section class="pe-hero" id="topo">
+<div class="pe-container pe-hero-grid">
+<div class="pe-hero-text">
+<p class="pe-kicker">Plataforma inteligente de planejamento de eventos</p>
+<h1>Seu evento planejado com precisão e elegância.</h1>
+<p class="pe-hero-subtitle">Simule orçamentos em segundos, compare pacotes e personalize cada detalhe para casamentos, corporativos, festas privadas e muito mais.</p>
+<div class="pe-hero-actions">
+<button class="pe-btn pe-btn-primary" data-scroll-to="#calculadora">Calcular orçamento agora</button>
+<button class="pe-btn pe-btn-ghost" data-scroll-to="#pacotes">Ver pacotes</button>
+</div>
+<div class="pe-hero-metrics">
+<div class="pe-metric">
+<span class="pe-metric-value">+350</span>
+<span class="pe-metric-label">eventos planejados</span>
+</div>
+<div class="pe-metric">
+<span class="pe-metric-value">98%</span>
+<span class="pe-metric-label">clientes satisfeitos</span>
+</div>
+<div class="pe-metric">
+<span class="pe-metric-value">-40%</span>
+<span class="pe-metric-label">tempo no orçamento</span>
+</div>
+</div>
+</div>
+<div class="pe-hero-card">
+<div class="pe-hero-card-header">
+<span>Simulação rápida</span>
+<strong>Orçamento estimado</strong>
+</div>
+<div class="pe-hero-card-body">
+<p>Defina os principais dados do seu evento e veja o valor estimado em tempo real. Ideal para ter previsibilidade antes de falar com um consultor.</p>
+<div class="pe-hero-badge-row">
+<span class="pe-badge">Casamentos</span>
+<span class="pe-badge">Corporativos</span>
+<span class="pe-badge">Sociais</span>
+</div>
+<div class="pe-hero-estimate">
+<span class="pe-hero-estimate-label">Estimativa média</span>
+<span id="pe-hero-estimate-value" class="pe-hero-estimate-value">R$ 0,00</span>
+</div>
+<button class="pe-btn pe-btn-primary pe-btn-full" data-scroll-to="#calculadora">Simular meu evento agora</button>
+</div>
+</div>
+</div>
+</section>
+<section id="como-funciona" class="pe-section pe-section-alt">
+<div class="pe-container">
+<header class="pe-section-header">
+<h2>Como funciona</h2>
+<p>Em poucos passos você tem clareza total sobre o investimento do seu evento.</p>
+</header>
+<div class="pe-steps">
+<article class="pe-step">
+<span class="pe-step-number">1</span>
+<h3>Defina o perfil do evento</h3>
+<p>Escolha o tipo de evento, data, número de convidados e local desejado. A plataforma entende o contexto e sugere faixas realistas de investimento.</p>
+</article>
+<article class="pe-step">
+<span class="pe-step-number">2</span>
+<h3>Selecione os serviços</h3>
+<p>Decoração, buffet, DJ ou banda, fotografia, iluminação, mobiliário e muito mais. Ative apenas o que faz sentido para o seu momento.</p>
+</article>
+<article class="pe-step">
+<span class="pe-step-number">3</span>
+<h3>Receba o orçamento estimado</h3>
+<p>Acompanhe o valor sendo atualizado automaticamente, compare pacotes Start, Plus e Prime e envie seu contato para receber uma proposta detalhada.</p>
+</article>
+</div>
+</div>
+</section>
+<section id="calculadora" class="pe-section">
+<div class="pe-container pe-calculator-grid">
+<div class="pe-calculator-panel">
+<header class="pe-section-header pe-section-header-left">
+<h2>Calculadora de orçamento</h2>
+<p>Simule o investimento do seu evento em tempo real.</p>
+</header>
+<form id="pe-calculator-form" class="pe-form">
+<div class="pe-field">
+<label for="tipo-evento">Tipo de evento</label>
+<select id="tipo-evento" name="tipo-evento">
+<option value="casamento">Casamento</option>
+<option value="corporativo">Corporativo</option>
+<option value="social">Aniversário / Social</option>
+<option value="formatura">Formatura</option>
+</select>
+</div>
+<div class="pe-field">
+<label for="data-evento">Data</label>
+<input type="date" id="data-evento" name="data-evento">
+</div>
+<div class="pe-field">
+<label for="convidados">Número de convidados</label>
+<input type="number" id="convidados" name="convidados" min="10" step="10" value="100">
+</div>
+<div class="pe-field">
+<label for="local">Local</label>
+<select id="local" name="local">
+<option value="salão">Salão de eventos</option>
+<option value="ao-ar-livre">Ao ar livre</option>
+<option value="espaco-premium">Espaço premium</option>
+<option value="corporativo">Centro corporativo</option>
+</select>
+</div>
+<div class="pe-field">
+<span class="pe-field-label">Serviços adicionais</span>
+<div class="pe-services-grid">
+<label class="pe-checkbox">
+<input type="checkbox" name="servicos" value="decoracao" checked>
+<span>Decoração</span>
+</label>
+<label class="pe-checkbox">
+<input type="checkbox" name="servicos" value="buffet" checked>
+<span>Buffet</span>
+</label>
+<label class="pe-checkbox">
+<input type="checkbox" name="servicos" value="dj-banda" checked>
+<span>DJ/Banda</span>
+</label>
+<label class="pe-checkbox">
+<input type="checkbox" name="servicos" value="fotografia" checked>
+<span>Fotografia</span>
+</label>
+<label class="pe-checkbox">
+<input type="checkbox" name="servicos" value="iluminacao">
+<span>Iluminação</span>
+</label>
+<label class="pe-checkbox">
+<input type="checkbox" name="servicos" value="mobiliario">
+<span>Mobiliário</span>
+</label>
+</div>
+</div>
+<div class="pe-field-inline">
+<div class="pe-field">
+<label for="pacote">Pacote sugerido</label>
+<select id="pacote" name="pacote">
+<option value="start">Start</option>
+<option value="plus">Plus</option>
+<option value="prime">Prime</option>
+</select>
+</div>
+<div class="pe-field">
+<label for="nivel-personalizacao">Nível de personalização</label>
+<input type="range" id="nivel-personalizacao" name="nivel-personalizacao" min="0" max="2" value="1">
+<div class="pe-range-labels">
+<span>Básico</span>
+<span>Equilibrado</span>
+<span>Premium</span>
+</div>
+</div>
+</div>
+</form>
+</div>
+<aside class="pe-calculator-summary">
+<div class="pe-summary-card">
+<h3>Resumo do orçamento</h3>
+<dl class="pe-summary-list">
+<div class="pe-summary-row">
+<dt>Tipo de evento</dt>
+<dd id="pe-summary-tipo">Casamento</dd>
+</div>
+<div class="pe-summary-row">
+<dt>Convidados</dt>
+<dd id="pe-summary-convidados">100</dd>
+</div>
+<div class="pe-summary-row">
+<dt>Local</dt>
+<dd id="pe-summary-local">Salão de eventos</dd>
+</div>
+<div class="pe-summary-row">
+<dt>Serviços</dt>
+<dd id="pe-summary-servicos">Decoração, Buffet, DJ/Banda, Fotografia</dd>
+</div>
+<div class="pe-summary-row">
+<dt>Pacote</dt>
+<dd id="pe-summary-pacote">Start</dd>
+</div>
+</dl>
+<div class="pe-summary-total">
+<span>Estimativa total</span>
+<strong id="pe-summary-total-value">R$ 0,00</strong>
+<span class="pe-summary-note">Valores estimados para referência. O orçamento final será detalhado com um consultor.</span>
+</div>
+<button class="pe-btn pe-btn-primary pe-btn-full" data-scroll-to="#cta-final">Simular meu evento agora</button>
+</div>
+</aside>
+</div>
+</section>
+<section id="pacotes" class="pe-section pe-section-alt">
+<div class="pe-container">
+<header class="pe-section-header">
+<h2>Pacotes sob medida</h2>
+<p>Escolha um ponto de partida e personalize conforme a experiência que deseja entregar.</p>
+</header>
+<div class="pe-packages">
+<article class="pe-package-card">
+<div class="pe-package-header">
+<h3>Start</h3>
+<p>Essencial e inteligente para eventos compactos.</p>
+</div>
+<div class="pe-package-price">
+<span>À partir de</span>
+<strong>R$ 8.000</strong>
+</div>
+<ul class="pe-package-features">
+<li>Planejamento básico do cronograma</li>
+<li>Coordenação no dia do evento</li>
+<li>Buffet padrão e mobiliário essencial</li>
+<li>Decoração de entrada e mesa principal</li>
+</ul>
+<button class="pe-btn pe-btn-outline pe-btn-full" data-scroll-to="#calculadora">Personalizar pacote</button>
+</article>
+<article class="pe-package-card pe-package-featured">
+<div class="pe-package-label">Mais escolhido</div>
+<div class="pe-package-header">
+<h3>Plus</h3>
+<p>Equilíbrio perfeito entre custo e experiência.</p>
+</div>
+<div class="pe-package-price">
+<span>À partir de</span>
+<strong>R$ 18.000</strong>
+</div>
+<ul class="pe-package-features">
+<li>Curadoria completa de fornecedores</li>
+<li>Buffet completo com opções especiais</li>
+<li>Decoração personalizada</li>
+<li>DJ ou banda ao vivo</li>
+<li>Equipe de fotografia profissional</li>
+</ul>
+<button class="pe-btn pe-btn-primary pe-btn-full" data-scroll-to="#calculadora">Personalizar pacote</button>
+</article>
+<article class="pe-package-card">
+<div class="pe-package-header">
+<h3>Prime</h3>
+<p>Experiência premium para eventos inesquecíveis.</p>
+</div>
+<div class="pe-package-price">
+<span>À partir de</span>
+<strong>R$ 32.000</strong>
+</div>
+<ul class="pe-package-features">
+<li>Planejamento estratégico completo</li>
+<li>Espaços e fornecedores exclusivos</li>
+<li>Projeto cenográfico e iluminação cênica</li>
+<li>Equipe de fotografia e vídeo cinematográfico</li>
+<li>Consultoria de experiência do convidado</li>
+</ul>
+<button class="pe-btn pe-btn-outline pe-btn-full" data-scroll-to="#calculadora">Personalizar pacote</button>
+</article>
+</div>
+</div>
+</section>
+<section id="portfolio" class="pe-section">
+<div class="pe-container">
+<header class="pe-section-header">
+<h2>Portfólio de eventos</h2>
+<p>Alguns dos cenários que já planejamos com cuidado e sofisticação.</p>
+</header>
+<div class="pe-portfolio-grid">
+<figure class="pe-portfolio-item">
+<div class="pe-portfolio-media pe-portfolio-media-1"></div>
+<figcaption>
+<h3>Casamento ao pôr do sol</h3>
+<p>Cerimônia ao ar livre com iluminação cênica e trilha ao vivo.</p>
+</figcaption>
+</figure>
+<figure class="pe-portfolio-item">
+<div class="pe-portfolio-media pe-portfolio-media-2"></div>
+<figcaption>
+<h3>Conferência corporativa</h3>
+<p>Experiência imersiva com painéis, coffee stations e tecnologia integrada.</p>
+</figcaption>
+</figure>
+<figure class="pe-portfolio-item">
+<div class="pe-portfolio-media pe-portfolio-media-3"></div>
+<figcaption>
+<h3>Baile de formatura</h3>
+<p>Estrutura completa de palco, iluminação, buffet e cenografia temática.</p>
+</figcaption>
+</figure>
+<figure class="pe-portfolio-item">
+<div class="pe-portfolio-media pe-portfolio-media-4"></div>
+<figcaption>
+<h3>Festa social exclusiva</h3>
+<p>Ambiente intimista com mix de mobiliário, bar signature e DJ.</p>
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section id="depoimentos" class="pe-section pe-section-alt">
+<div class="pe-container">
+<header class="pe-section-header">
+<h2>Depoimentos</h2>
+<p>Quem já realizou eventos com a PlanEvent.</p>
+</header>
+<div class="pe-testimonials">
+<article class="pe-testimonial-card">
+<div class="pe-rating" aria-label="5 de 5 estrelas">
+<span>★★★★★</span>
+</div>
+<p class="pe-testimonial-text">A equipe entendeu cada detalhe do nosso casamento. O orçamento foi transparente desde o primeiro contato e não tivemos nenhuma surpresa.</p>
+<div class="pe-testimonial-author">
+<strong>Mariana e Lucas</strong>
+<span>Casamento para 180 convidados</span>
+</div>
+</article>
+<article class="pe-testimonial-card">
+<div class="pe-rating" aria-label="5 de 5 estrelas">
+<span>★★★★★</span>
+</div>
+<p class="pe-testimonial-text">Conseguimos montar uma conferência corporativa completa em pouco tempo. A calculadora ajudou a ajustar rapidamente ao nosso budget.</p>
+<div class="pe-testimonial-author">
+<strong>André Souza</strong>
+<span>Head de Marketing</span>
+</div>
+</article>
+<article class="pe-testimonial-card">
+<div class="pe-rating" aria-label="4 de 5 estrelas">
+<span>★★★★☆</span>
+</div>
+<p class="pe-testimonial-text">O pacote Plus foi perfeito para a festa da minha filha. Personalizamos alguns serviços e tudo ficou dentro do planejado.</p>
+<div class="pe-testimonial-author">
+<strong>Carla Menezes</strong>
+<span>Festa social</span>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section id="cta-final" class="pe-section pe-cta-final">
+<div class="pe-container pe-cta-final-inner">
+<div class="pe-cta-content">
+<h2>Pronto para simular o seu próximo evento?</h2>
+<p>Use a calculadora para ter uma visão clara do investimento e, se preferir, fale diretamente com um especialista pelo WhatsApp.</p>
+<div class="pe-cta-actions">
+<button class="pe-btn pe-btn-primary" data-scroll-to="#calculadora">Simular meu evento agora</button>
+<a id="pe-whatsapp-button" class="pe-btn pe-btn-ghost pe-btn-icon" href="https://wa.me/5500000000000?text=Olá,%20gostaria%20de%20simular%20um%20evento%20com%20a%20PlanEvent." target="_blank" rel="noopener noreferrer">
+<span class="pe-whatsapp-icon"></span>
+<span>Falar no WhatsApp</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="pe-footer">
+<div class="pe-container pe-footer-inner">
+<div class="pe-footer-brand">
+<span class="pe-logo-mark">P</span>
+<span class="pe-logo-text">PlanEvent</span>
+</div>
+<p class="pe-footer-text">Planejamento de eventos com inteligência, clareza de orçamento e experiência premium.</p>
+<span class="pe-footer-note">Preparado para evoluir como plataforma SaaS de gestão de eventos.</span>
+</div>
+</footer>
+<button class="pe-whatsapp-float" aria-label="Contato via WhatsApp">
+<span class="pe-whatsapp-icon"></span>
+</button>
+<script src="app.js"></script>
+</body>
+</html>
+
